@@ -118,7 +118,8 @@ class ROVPPV1Lite(ROV):
         if ann.recv_relationship == Relationships.ORIGIN:
             return ()  # type: ignore
         # For each subprefix in this scenario of the prefix within the local RIB
-        for subprefix in scenario.ordered_prefix_subprefix_dict[ann.prefix]:
+        # (prefixes outside the scenario, e.g. export-to-some superprefixes, have none)
+        for subprefix in scenario.ordered_prefix_subprefix_dict.get(ann.prefix, ()):
             # For each subprefix ann that was recieved
             # NOTE: these wouldn't be in the local RIB since they're invalid
             # and dropped by default (but they are recieved so we can check there)

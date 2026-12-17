@@ -1,5 +1,9 @@
 from .aspa import ASPA, ASPAFull, ASRA_B_CLP, ASRA_B_CLP_Full, ASPAwN, ASPAwNFull, ASRAUS # ASPAPP, ASPAPP1, ASPAPP2,
+from .aspa import ASPAExport2Some, ASPAFullExport2Some
+from .aspa import ASPANoExport2Some, ASPAFullNoExport2Some
 from .bgp import BGP, BGPFull, BGPFullIgnoreInvalid, BGPFullSuppressWithdrawals
+from .bgp import BGPExport2Some, BGPFullExport2Some
+from .bgp import BGPNoExport2Some, BGPFullNoExport2Some
 from .bgpisec import (
     BGPiSecTransitive,
     BGPiSecTransitiveOnlyToCustomers,
@@ -48,6 +52,14 @@ __all__ = [
     "BGPFull",
     "BGPFullIgnoreInvalid",
     "BGPFullSuppressWithdrawals",
+    "BGPExport2Some",
+    "BGPFullExport2Some",
+    "ASPAExport2Some",
+    "ASPAFullExport2Some",
+    "BGPNoExport2Some",
+    "BGPFullNoExport2Some",
+    "ASPANoExport2Some",
+    "ASPAFullNoExport2Some",
     "PeerlockLite",
     "PeerlockLiteFull",
     "Policy",
