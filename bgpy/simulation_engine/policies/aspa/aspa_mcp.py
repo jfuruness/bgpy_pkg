@@ -27,9 +27,8 @@ class ASPA_MCP(ASPAPP):
                         and i - self.DOWN_SLACK > aspapp_record.max_customer_path):
                     return False
 
-            f_obj = self.as_
-            if (f_obj.max_customer_depth is not None
-                    and n + 1 - self.DOWN_SLACK > f_obj.max_customer_depth):
+            if (self.aspapp_records[self.as_.asn].max_customer_path is not None
+                    and n + 1 - self.DOWN_SLACK > self.aspapp_records[self.as_.asn].max_customer_path):
                 return False
             return True
 

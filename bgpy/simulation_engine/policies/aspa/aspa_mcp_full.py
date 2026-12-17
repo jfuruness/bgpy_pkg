@@ -1,6 +1,6 @@
 from bgpy.simulation_engine import ROVFull
 
-from .aspa_mcc import ASPA_MCP
+from .aspa_mcp import ASPA_MCP
 
 
 class ASPA_MCP_Full(ASPA_MCP, ROVFull):

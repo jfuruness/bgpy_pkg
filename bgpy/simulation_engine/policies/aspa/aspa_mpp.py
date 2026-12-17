@@ -1,4 +1,5 @@
 from .aspapp import ASPAPP
+from bgpy.enums import Relationships
 
 
 class ASPA_MPP(ASPAPP):
@@ -9,7 +10,7 @@ class ASPA_MPP(ASPAPP):
         rpath = ann.as_path[::-1]
         n = len(rpath) - 1
 
-        if from_rel.CUSTOMERS:
+        if from_rel == Relationships.CUSTOMERS:
             for i, asn in enumerate(rpath):
                 aspapp_record = self.aspapp_records.get(asn)
                 if (aspapp_record is not None
@@ -18,7 +19,7 @@ class ASPA_MPP(ASPAPP):
                     return False
             return True
 
-        elif from_rel.PEERS:
+        elif from_rel == Relationships.PEERS:
             for i, asn in enumerate(rpath):
                 aspapp_record = self.aspapp_records.get(asn)
                 if (aspapp_record is not None
@@ -27,7 +28,7 @@ class ASPA_MPP(ASPAPP):
                     return False
             return True
 
-        elif from_rel.PROVIDERS:
+        elif from_rel == Relationships.PROVIDERS:
             path_asns = set(rpath)
             peak = self._find_peak(rpath, n, as_dict, path_asns)
             if peak is not None:
@@ -65,9 +66,8 @@ class ASPA_MPP(ASPAPP):
                 if mpc is not None and (i - k1 - self.UP_SLACK) > mpc:
                     return False
 
-        f_obj = self.as_
-        if (f_obj.max_provider_depth is not None
-                and (n + 1 - k1 - self.DOWN_SLACK) > f_obj.max_provider_depth):
+        if (self.aspapp_records[self.as_.asn].max_provider_path is not None
+                and (n + 1 - k1 - self.DOWN_SLACK) > self.aspapp_records[self.as_.asn].max_provider_path):
             return False
 
         return True
